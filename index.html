@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Las Nieves Conectada: Galería CTS sobre saberes tradicionales y tecnología en la Plaza de Mercado Las Nieves - Universidad Central.">
+    <title>Las Nieves Conectada | Galería CTS - Universidad Central</title>
+    <style>
+        /* =========================================
+           1. VARIABLES Y RESET MODERNO
+           ========================================= */
+        :root {
+            --verde-oscuro: #0f3d16;
+            --verde-plaza: #1b5e20;
+            --verde-medio: #2e7d32;
+            --verde-suave: #e8f3ea;
+            --amarillo-fresco: #f9a825;
+            --amarillo-claro: #fff8e1;
+            --terracota: #d84315;
+            --naranja-calido: #ef6c00;
+            --crema-fondo: #faf8f2;
+            --blanco: #ffffff;
+            --texto-principal: #1e2923;
+            --texto-secundario: #4b5c52;
+            --borde-suave: #dce5de;
+            --sombra-card: 0 8px 24px rgba(15, 61, 22, 0.08);
+            --sombra-hover: 0 14px 32px rgba(15, 61, 22, 0.15);
+            --radio-lg: 16px;
+            --radio-md: 10px;
+            --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--crema-fondo);
+            color: var(--texto-principal);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           2. NAVEGACIÓN PRINCIPAL
+           ========================================= */
+        .navbar {
+            background: rgba(15, 61, 22, 0.96);
+            backdrop-filter: blur(8px);
+            color: var(--blanco);
+            padding: 0.9rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--blanco);
+        }
+
+        .brand-icon {
+            background: var(--amarillo-fresco);
+            color: var(--verde-oscuro);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
+            line-height: 1.1;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-text span {
+            font-size: 0.75rem;
+            color: var(--amarillo-fresco);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            transition: var(--transicion);
+        }
+
+        .nav-links a:hover, .nav-links a:focus-visible {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--amarillo-fresco);
+            outline: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--blanco);
+            font-size: 1.4rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           3. HERO PRINCIPAL DINÁMICO
+           ========================================= */
+        .hero {
+            position: relative;
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 5rem 6%;
+            background: linear-gradient(160deg, rgba(12, 48, 17, 0.88), rgba(27, 94, 32, 0.84)),
+                        url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        /* Cenefa decorativa tipo toldo de plaza */
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--amarillo-fresco) 0px,
+                var(--amarillo-fresco) 40px,
+                var(--terracota) 40px,
+                var(--terracota) 80px,
+                var(--verde-medio) 80px,
+                var(--verde-medio) 120px
+            );
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2.4rem;
+            opacity: 0.22;
+            pointer-events: none;
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+
+        .f-1 { top: 14%; left: 8%; animation-delay: 0s; }
+        .f-2 { top: 22%; right: 10%; animation-delay: 1.5s; }
+        .f-3 { bottom: 18%; left: 12%; animation-delay: 3s; }
+        .f-4 { bottom: 20%; right: 9%; animation-delay: 2s; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(6deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.9s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--amarillo-fresco);
+            color: var(--verde-oscuro);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.45rem 1.1rem;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 1.3rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .hero h2 {
+            font-size: clamp(2rem, 4.5vw, 3.3rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero-lead {
+            font-size: 1.15rem;
+            color: #eaf5ec;
+            max-width: 760px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.7rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transicion);
+        }
+
+        .btn-primary {
+            background: var(--amarillo-fresco);
+            color: var(--verde-oscuro);
+            box-shadow: 0 6px 18px rgba(249, 168, 37, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--blanco);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-secondary:hover {
+            background: var(--blanco);
+            color: var(--verde-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .pregunta-card {
+            background: rgba(11, 38, 15, 0.72);
+            border-left: 5px solid var(--amarillo-fresco);
+            padding: 1.3rem 1.6rem;
+            border-radius: 0 var(--radio-md) var(--radio-md) 0;
+            text-align: left;
+            backdrop-filter: blur(4px);
+        }
+
+        .pregunta-card strong {
+            color: var(--amarillo-fresco);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* =========================================
+           4. SECCIONES GENERALES Y ANIMACIÓN SCROLL
+           ========================================= */
+        section {
+            padding: 5rem 6%;
+        }
+
+        .bg-alterno {
+            background-color: var(--verde-suave);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .section-tag {
+            color: var(--terracota);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header h3 {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            color: var(--verde-oscuro);
+            margin-bottom: 0.7rem;
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            color: var(--texto-secundario);
+            font-size: 1.05rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           5. MAPA INTERACTIVO DE LA PLAZA
+           ========================================= */
+        .mapa-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .plaza-plano {
+            background: #e9e4d5;
+            border: 4px solid var(--verde-plaza);
+            border-radius: var(--radio-lg);
+            padding: 1.5rem;
+            position: relative;
+            box-shadow: var(--sombra-card);
+        }
+
+        .plano-titulo {
+            text-align: center;
+            background: var(--verde-plaza);
+            color: var(--blanco);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .plano-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .zona-btn {
+            background: var(--blanco);
+            border: 2px solid var(--borde-suave);
+            border-radius: var(--radio-md);
+            padding: 1.2rem 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            position: relative;
+        }
+
+        .zona-btn:hover, .zona-btn:focus-visible {
+            border-color: var(--terracota);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            outline: none;
+        }
+
+        .zona-btn.activa {
+            background: var(--verde-oscuro);
+            color: var(--blanco);
+            border-color: var(--amarillo-fresco);
+        }
+
+        .zona-btn.activa small {
+            color: var(--amarillo-fresco);
+        }
+
+        .zona-icon {
+            font-size: 1.8rem;
+        }
+
+        .zona-btn strong {
+            font-size: 1rem;
+        }
+
+        .zona-btn small {
+            font-size: 0.8rem;
+            color: var(--texto-secundario);
+        }
+
+        .pasillo-central {
+            grid-column: 1 / -1;
+            background: repeating-linear-gradient(
+                45deg,
+                #fff8e1,
+                #fff8e1 10px,
+                #f3ebd3 10px,
+                #f3ebd3 20px
+            );
+            border-style: dashed;
+            border-color: var(--naranja-calido);
+        }
+
+        .zona-detalle-panel {
+            background: var(--blanco);
+            border-radius: var(--radio-lg);
+            padding: 1.8rem;
+            box-shadow: var(--sombra-card);
+            border-top: 6px solid var(--terracota);
+        }
+
+        .zona-detalle-panel img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: var(--radio-md);
+            margin-bottom: 1.2rem;
+            background: var(--verde-suave);
+        }
+
+        .zona-detalle-panel h4 {
+            font-size: 1.4rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 0.6rem;
+        }
+
+        .detalle-lista {
+            margin-top: 1rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .detalle-item {
+            background: var(--crema-fondo);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--verde-medio);
+            font-size: 0.93rem;
+        }
+
+        .detalle-item strong {
+            color: var(--verde-plaza);
+            display: block;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+        }
+
+        /* =========================================
+           6. LÍNEA DE TIEMPO INTERACTIVA (VISITAS)
+           ========================================= */
+        .timeline-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .timeline-tab {
+            background: var(--blanco);
+            border: 2px solid var(--verde-plaza);
+            color: var(--verde-plaza);
+            padding: 0.9rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .timeline-tab.activa, .timeline-tab:hover {
+            background: var(--verde-plaza);
+            color: var(--blanco);
+            box-shadow: 0 6px 16px rgba(27, 94, 32, 0.25);
+        }
+
+        .visita-panel {
+            background: var(--blanco);
+            border-radius: var(--radio-lg);
+            padding: 2.5rem;
+            box-shadow: var(--sombra-card);
+            border-left: 8px solid var(--verde-medio);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+        }
+
+        .visita-panel.visita-2 {
+            border-left-color: var(--terracota);
+        }
+
+        .visita-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .meta-pill {
+            background: var(--verde-suave);
+            color: var(--verde-oscuro);
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .visita-bloques h5 {
+            color: var(--terracota);
+            font-size: 1rem;
+            margin: 1rem 0 0.4rem 0;
+        }
+
+        .visita-bloques ul {
+            padding-left: 1.2rem;
+            color: var(--texto-secundario);
+        }
+
+        .visita-bloques li {
+            margin-bottom: 0.45rem;
+        }
+
+        .visita-mini-fotos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            align-content: start;
+        }
+
+        .visita-mini-fotos figure {
+            background: var(--crema-fondo);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--borde-suave);
+        }
+
+        .visita-mini-fotos img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .visita-mini-fotos figcaption {
+            padding: 0.4rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--texto-principal);
+        }
+
+        /* =========================================
+           7. HALLAZGOS CTS + ¿TRADICIÓN O TECNOLOGÍA?
+           ========================================= */
+        .cts-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .cts-card {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: var(--radio-lg);
+            box-shadow: var(--sombra-card);
+            border-top: 5px solid var(--verde-medio);
+            transition: var(--transicion);
+        }
+
+        .cts-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .cts-card h4 {
+            color: var(--verde-oscuro);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .comparador-box {
+            background: var(--blanco);
+            border-radius: var(--radio-lg);
+            padding: 2.5rem;
+            box-shadow: var(--sombra-card);
+        }
+
+        .comparador-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .comp-btn {
+            background: var(--crema-fondo);
+            border: 2px solid var(--borde-suave);
+            padding: 0.65rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            color: var(--texto-principal);
+        }
+
+        .comp-btn.activa, .comp-btn:hover {
+            background: var(--terracota);
+            color: var(--blanco);
+            border-color: var(--terracota);
+        }
+
+        .comp-resultado {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .comp-lado {
+            background: var(--crema-fondo);
+            padding: 1.5rem;
+            border-radius: var(--radio-md);
+            height: 100%;
+        }
+
+        .comp-lado.tradicion {
+            border-top: 4px solid var(--naranja-calido);
+        }
+
+        .comp-lado.tecnologia {
+            border-top: 4px solid var(--verde-medio);
+        }
+
+        .comp-lado h5 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--verde-oscuro);
+        }
+
+        .comp-centro {
+            background: var(--amarillo-fresco);
+            color: var(--verde-oscuro);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .comp-sintesis {
+            grid-column: 1 / -1;
+            background: var(--verde-suave);
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radio-md);
+            border-left: 5px solid var(--verde-plaza);
+            margin-top: 0.5rem;
+        }
+
+        /* =========================================
+           8. GALERÍA FOTOGRÁFICA INTERACTIVA + MODAL
+           ========================================= */
+        .galeria-filtros {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .filtro-btn {
+            background: var(--blanco);
+            border: 2px solid var(--verde-plaza);
+            color: var(--verde-plaza);
+            padding: 0.55rem 1.25rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .filtro-btn.activo, .filtro-btn:hover {
+            background: var(--verde-plaza);
+            color: var(--blanco);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .foto-card {
+            background: var(--blanco);
+            border-radius: var(--radio-lg);
+            overflow: hidden;
+            box-shadow: var(--sombra-card);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .foto-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .foto-thumb {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: #d7e3d8;
+        }
+
+        .foto-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .foto-card:hover .foto-thumb img {
+            transform: scale(1.08);
+        }
+
+        .foto-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 61, 22, 0.88);
+            color: var(--amarillo-fresco);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .foto-zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--verde-oscuro);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .foto-body {
+            padding: 1.4rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .foto-cat {
+            color: var(--terracota);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .foto-body h4 {
+            font-size: 1.12rem;
+            color: var(--verde-oscuro);
+            margin: 0.35rem 0 0.6rem 0;
+        }
+
+        .foto-body p {
+            font-size: 0.92rem;
+            color: var(--texto-secundario);
+        }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 13, 0.92);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal.abierto {
+            display: flex;
+        }
+
+        .modal-contenido {
+            background: var(--blanco);
+            max-width: 860px;
+            width: 100%;
+            border-radius: var(--radio-lg);
+            overflow: hidden;
+            position: relative;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .modal-cerrar {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--terracota);
+            color: var(--blanco);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-img-wrap {
+            background: #111;
+            max-height: 55vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-img-wrap img {
+            max-width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+        }
+
+        .modal-texto {
+            padding: 1.6rem 2rem;
+        }
+
+        .modal-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--crema-fondo);
+            border-top: 1px solid var(--borde-suave);
+        }
+
+        /* =========================================
+           9. SIMULADOR DE COMPRA EN LA PLAZA
+           ========================================= */
+        .simulador-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 1rem;
+        }
+
+        .prod-card {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-md);
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: var(--transicion);
+        }
+
+        .prod-card:hover {
+            border-color: var(--verde-medio);
+            transform: translateY(-3px);
+        }
+
+        .prod-emoji {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .prod-precio {
+            color: var(--terracota);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin: 0.3rem 0 0.8rem 0;
+        }
+
+        .btn-agregar {
+            background: var(--verde-plaza);
+            color: var(--blanco);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transicion);
+        }
+
+        .btn-agregar:hover {
+            background: var(--verde-oscuro);
+        }
+
+        .canasta-panel {
+            background: var(--blanco);
+            border-radius: var(--radio-lg);
+            padding: 1.8rem;
+            box-shadow: var(--sombra-card);
+            border-top: 6px solid var(--amarillo-fresco);
+        }
+
+        .nota-demo {
+            background: var(--amarillo-claro);
+            color: #6d4c00;
+            font-size: 0.8rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--amarillo-fresco);
+        }
+
+        .canasta-lista {
+            list-style: none;
+            margin: 1rem 0;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .canasta-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--borde-suave);
+            gap: 0.5rem;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .qty-btn {
+            background: var(--verde-suave);
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .del-btn {
+            background: none;
+            border: none;
+            color: var(--terracota);
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 0.3rem;
+        }
+
+        .totales-box {
+            border-top: 2px solid var(--borde-suave);
+            padding-top: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .total-fila {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+        }
+
+        .total-final {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--verde-oscuro);
+        }
+
+        .mensaje-compra {
+            display: none;
+            margin-top: 1rem;
+            background: var(--verde-suave);
+            border-left: 4px solid var(--verde-plaza);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           10. JUEGO QUIZ CTS
+           ========================================= */
+        .quiz-box {
+            background: var(--blanco);
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            border-radius: var(--radio-lg);
+            box-shadow: var(--sombra-card);
+        }
+
+        .quiz-progreso {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: var(--terracota);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .quiz-pregunta {
+            font-size: 1.25rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 1.4rem;
+        }
+
+        .quiz-opciones {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .opcion-btn {
+            background: var(--crema-fondo);
+            border: 2px solid var(--borde-suave);
+            padding: 1rem 1.2rem;
+            border-radius: var(--radio-md);
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .opcion-btn:hover:not(:disabled) {
+            border-color: var(--verde-plaza);
+            background: var(--verde-suave);
+        }
+
+        .opcion-btn.correcta {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 700;
+        }
+
+        .opcion-btn.incorrecta {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .quiz-feedback {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: var(--amarillo-claro);
+            display: none;
+        }
+
+        /* =========================================
+           11. PROPUESTA Y REFLEXIÓN INTERACTIVA
+           ========================================= */
+        .propuesta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .prop-card {
+            background: var(--blanco);
+            padding: 1.8rem;
+            border-radius: var(--radio-lg);
+            box-shadow: var(--sombra-card);
+            border-top: 4px solid var(--verde-plaza);
+        }
+
+        .prop-card h4 {
+            color: var(--verde-oscuro);
+            margin-bottom: 0.6rem;
+        }
+
+        .reflexion-panel {
+            background: var(--blanco);
+            border-radius: var(--radio-lg);
+            padding: 2.5rem;
+            box-shadow: var(--sombra-card);
+            border-left: 6px solid var(--amarillo-fresco);
+        }
+
+        .reflexion-equipo {
+            background: var(--amarillo-claro);
+            padding: 1.5rem;
+            border-radius: var(--radio-md);
+            margin-bottom: 2rem;
+        }
+
+        .reflexion-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .reflexion-form select, .reflexion-form textarea {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid var(--borde-suave);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .muro-reflexiones {
+            margin-top: 1.5rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .reflexion-post {
+            background: var(--verde-suave);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--verde-plaza);
+        }
+
+        /* =========================================
+           12. FOOTER
+           ========================================= */
+        footer {
+            background: var(--verde-oscuro);
+            color: #d8e6da;
+            text-align: center;
+            padding: 3rem 6%;
+        }
+
+        footer strong {
+            color: var(--amarillo-fresco);
+        }
+
+        /* =========================================
+           13. RESPONSIVE
+           ========================================= */
+        @media (max-width: 900px) {
+            .mapa-layout, .visita-panel, .simulador-grid {
+                grid-template-columns: 1fr;
+            }
+            .comp-resultado {
+                grid-template-columns: 1fr;
+            }
+            .comp-centro {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: var(--verde-oscuro);
+                padding: 1rem 5%;
+            }
+            .nav-links.abierto { display: flex; }
+            .plano-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header class="navbar">
+        <a href="#inicio" class="brand">
+            <div class="brand-icon" aria-hidden="true">🧺</div>
+            <div class="brand-text">
+                <h1>Las Nieves Conectada</h1>
+                <span>Galería CTS • Universidad Central</span>
+            </div>
+        </a>
+        <button class="menu-toggle" aria-label="Abrir menú de navegación" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#mapa">Mapa de la Plaza</a></li>
+            <li><a href="#visitas">Visitas de Campo</a></li>
+            <li><a href="#cts">Análisis CTS</a></li>
+            <li><a href="#galeria">Galería (10)</a></li>
+            <li><a href="#simulador">Canasta Virtual</a></li>
+            <li><a href="#quiz">Quiz CTS</a></li>
+            <li><a href="#propuesta">Propuesta</a></li>
+        </ul>
+    </header>
+
+    <!-- A. HERO PRINCIPAL DINÁMICO -->
+    <section id="inicio" class="hero">
+        <span class="floating-item f-1" aria-hidden="true">🥭</span>
+        <span class="floating-item f-2" aria-hidden="true">🥔</span>
+        <span class="floating-item f-3" aria-hidden="true">🍌</span>
+        <span class="floating-item f-4" aria-hidden="true">📱</span>
+
+        <div class="hero-content">
+            <span class="hero-badge">Proyecto de Investigación de Campo • Trayecto 3 • CTS</span>
+            <h2>De la plaza tradicional al mercado digital: Saberes y tecnología en Las Nieves</h2>
+            <p class="hero-lead">
+                Un recorrido etnográfico y visual por la Plaza de Mercado Las Nieves en el centro de Bogotá, analizando la convivencia entre oficios tradicionales, herramientas cotidianas y tecnologías contemporáneas.
+            </p>
+            <div class="hero-actions">
+                <a href="#mapa" class="btn btn-primary">🗺️ Explorar la plaza</a>
+                <a href="#visitas" class="btn btn-secondary">🔬 Conocer nuestra investigación</a>
+            </div>
+            <div class="pregunta-card">
+                <strong>Pregunta Problema de Investigación</strong>
+                ¿Cómo se relacionan las tecnologías, los saberes y oficios tradicionales, y las dinámicas económicas de una plaza de mercado de Bogotá con su barrio y con redes más amplias de producción, distribución y consumo a escala local y global?
+            </div>
+        </div>
+    </section>
+
+    <!-- B. MAPA INTERACTIVO DE LA PLAZA -->
+    <section id="mapa" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Recorrido Espacial Interactivo</span>
+                <h3>Mapa de la Plaza de Mercado Las Nieves</h3>
+                <p>Selecciona cada zona del plano ilustrado para descubrir sus oficios, tecnologías y hallazgos desde Ciencia, Tecnología y Sociedad.</p>
+            </div>
+
+            <div class="mapa-layout">
+                <div class="plaza-plano" role="region" aria-label="Plano interactivo de la plaza">
+                    <div class="plano-titulo">PLANO ESQUEMÁTICO • PLAZA DE MERCADO LAS NIEVES (CERCANA A AV. CALLE 19)</div>
+                    <div class="plano-grid">
+                        <button class="zona-btn activa" onclick="seleccionarZona('frutas', this)">
+                            <span class="zona-icon">🍎</span>
+                            <strong>Zona de Frutas y Verduras</strong>
+                            <small>Exhibición, madurez y clasificación</small>
+                        </button>
+
+                        <button class="zona-btn" onclick="seleccionarZona('abastos', this)">
+                            <span class="zona-icon">🥫</span>
+                            <strong>Zona de Abastos y Granos</strong>
+                            <small>Almacenamiento vertical y empaques</small>
+                        </button>
+
+                        <button class="zona-btn pasillo-central" onclick="seleccionarZona('circulacion', this)">
+                            <span class="zona-icon">🚶‍♂️</span>
+                            <strong>Zona de Circulación y Encuentro</strong>
+                            <small>Pasillos señalizados, luz natural y descanso</small>
+                        </button>
+
+                        <button class="zona-btn" onclick="seleccionarZona('comidas', this)">
+                            <span class="zona-icon">🍲</span>
+                            <strong>Zona de Comidas y Servicios</strong>
+                            <small>Cocina tradicional, extracción y microondas</small>
+                        </button>
+
+                        <button class="zona-btn" onclick="seleccionarZona('almacenamiento', this)">
+                            <span class="zona-icon">🛒</span>
+                            <strong>Zona de Almacenamiento y Carga</strong>
+                            <small>Carros manuales, bultos y conservación</small>
+                        </button>
+
+                        <button class="zona-btn" onclick="seleccionarZona('comercio', this)" style="grid-column: 1 / -1;">
+                            <span class="zona-icon">📲</span>
+                            <strong>Zona de Comercio y Pagos</strong>
+                            <small>Entrada comercial, efectivo, Nequi, Daviplata y códigos QR</small>
+                        </button>
+                    </div>
+                </div>
+
+                <aside class="zona-detalle-panel" id="zona-detalle" aria-live="polite">
+                    <!-- Se llena dinámicamente con JS -->
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. LÍNEA DE TIEMPO INTERACTIVA DE VISITAS DE CAMPO -->
+    <section id="visitas" class="bg-alterno reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Trabajo de Campo Etnográfico</span>
+                <h3>Línea de Tiempo: Dos Jornadas de Observación</h3>
+                <p>Selecciona cada visita realizada en octubre de 2026 para explorar participantes, actividades y evidencias registradas.</p>
+            </div>
+
+            <div class="timeline-tabs" role="tablist">
+                <button class="timeline-tab activa" role="tab" aria-selected="true" onclick="cambiarVisita(1, this)">
+                    📅 Visita #1 • Viernes 2 de octubre de 2026
+                </button>
+                <button class="timeline-tab" role="tab" aria-selected="false" onclick="cambiarVisita(2, this)">
+                    📅 Visita #2 • Miércoles 7 de octubre de 2026
+                </button>
+            </div>
+
+            <div id="contenedor-visita">
+                <!-- Se renderiza dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- D. ANÁLISIS CTS Y EXPERIENCIA ¿TRADICIÓN O TECNOLOGÍA? -->
+    <section id="cts" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Enfoque Ciencia, Tecnología y Sociedad</span>
+                <h3>Hallazgos CTS: Convivencia Socio-Técnica</h3>
+                <p>La tecnología en la plaza no reemplaza la tradición; se integra a los saberes acumulados por los comerciantes.</p>
+            </div>
+
+            <div class="cts-cards">
+                <article class="cts-card">
+                    <h4>1. Artefactos Cotidianos y Digitales</h4>
+                    <p>Desde una mirada CTS, un carro de carga con ruedas neumáticas o una campana extractora son tan tecnológicos como un código QR. Ambas escalas resuelven problemas reales de ergonomía, conservación y rapidez comercial.</p>
+                </article>
+                <article class="cts-card">
+                    <h4>2. Saberes Empíricos e Inmateriales</h4>
+                    <p>El conocimiento tácito sobre cómo apilar mercancía verticalmente, regular temperaturas en cocina o presentar visualmente los precios con cartelería llamativa sostiene la economía del puesto.</p>
+                </article>
+                <article class="cts-card">
+                    <h4>3. Redes Locales y Globales</h4>
+                    <p>La plaza articula la producción agrícola regional con cadenas de abastecimiento industrial (empaques de cartón prensado, productos de aseo y granos), abasteciendo tanto al hogar como al trabajador del barrio Las Nieves.</p>
+                </article>
+            </div>
+
+            <!-- Experiencia Interactiva: ¿Tradición o Tecnología? -->
+            <div class="comparador-box">
+                <div class="section-header" style="margin-bottom: 1.5rem;">
+                    <span class="section-tag">Experiencia Interactiva</span>
+                    <h4 style="font-size: 1.6rem; color: var(--verde-oscuro);">¿Tradición o Tecnología? Descubre cómo se complementan</h4>
+                    <p>Selecciona un par de prácticas observadas en Las Nieves para analizar su diálogo.</p>
+                </div>
+
+                <div class="comparador-botones">
+                    <button class="comp-btn activa" onclick="mostrarComparacion(0, this)">💵 Efectivo vs. Nequi / QR</button>
+                    <button class="comp-btn" onclick="mostrarComparacion(1, this)">🧺 Canastas vs. Estanterías y Vitrinas</button>
+                    <button class="comp-btn" onclick="mostrarComparacion(2, this)">🛒 Carros Manuales vs. Logística de Abasto</button>
+                    <button class="comp-btn" onclick="mostrarComparacion(3, this)">🧠 Saber Empírico vs. Equipos de Servicio</button>
+                    <button class="comp-btn" onclick="mostrarComparacion(4, this)">🪧 Carteles Manuales vs. Señalización y Pantallas</button>
+                </div>
+
+                <div class="comp-resultado" id="comp-resultado" aria-live="polite">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E. GALERÍA FOTOGRÁFICA INTERACTIVA -->
+    <section id="galeria" class="bg-alterno reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Archivo Visual de Campo</span>
+                <h3>Galería de las 10 Evidencias Fotográficas</h3>
+                <p>Filtra por jornada o categoría y haz clic en cualquier fotografía para ampliarla en el visor.</p>
+            </div>
+
+            <div class="galeria-filtros">
+                <button class="filtro-btn activo" onclick="filtrarGaleria('todas', this)">Todas (10)</button>
+                <button class="filtro-btn" onclick="filtrarGaleria('visita1', this)">Visita 1 (1-6)</button>
+                <button class="filtro-btn" onclick="filtrarGaleria('visita2', this)">Visita 2 (7-10)</button>
+                <button class="filtro-btn" onclick="filtrarGaleria('tecnologia', this)">Tecnología y Equipos</button>
+                <button class="filtro-btn" onclick="filtrarGaleria('social', this)">Espacio y Comercio</button>
+            </div>
+
+            <div class="galeria-grid" id="galeria-grid">
+                <!-- Tarjetas generadas desde el arreglo original con foto1.png a foto10.png -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-contenido">
+            <button class="modal-cerrar" onclick="cerrarModal()" aria-label="Cerrar visor">✕</button>
+            <div class="modal-img-wrap">
+                <img id="modal-img" src="" alt="">
+            </div>
+            <div class="modal-texto">
+                <span class="foto-cat" id="modal-cat"></span>
+                <h4 id="modal-titulo" style="font-size: 1.35rem; color: var(--verde-oscuro); margin: 0.3rem 0;"></h4>
+                <p id="modal-desc"></p>
+            </div>
+            <div class="modal-nav">
+                <button class="btn btn-secondary" style="color: var(--verde-oscuro); border-color: var(--verde-oscuro);" onclick="navegarModal(-1)">← Anterior</button>
+                <span id="modal-contador" style="font-weight: 700;"></span>
+                <button class="btn btn-primary" onclick="navegarModal(1)">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- C. SIMULADOR DE COMPRA EN LA PLAZA -->
+    <section id="simulador" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Experiencia Cotidiana</span>
+                <h3>Simulador de Canasta en la Plaza</h3>
+                <p>Arma tu mercado y experimenta la dinámica de compra local que sostiene a los comerciantes del barrio Las Nieves.</p>
+            </div>
+
+            <div class="simulador-grid">
+                <div class="productos-grid" id="productos-grid">
+                    <!-- Productos generados por JS -->
+                </div>
+
+                <div class="canasta-panel">
+                    <h4>🧺 Tu Canasta de Mercado</h4>
+                    <div class="nota-demo">
+                        <strong>Nota aclaratoria:</strong> Los valores mostrados son ficticios y exclusivamente demostrativos; no corresponden a listas de precios reales de la Plaza Las Nieves.
+                    </div>
+                    <ul class="canasta-lista" id="canasta-lista">
+                        <li style="color: var(--texto-secundario);">Tu canasta está vacía. Agrega productos frescos.</li>
+                    </ul>
+                    <div class="totales-box">
+                        <div class="total-fila">
+                            <span>Subtotal productos:</span>
+                            <span id="subtotal-val">$0</span>
+                        </div>
+                        <div class="total-fila total-final">
+                            <span>Total estimado:</span>
+                            <span id="total-val">$0</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;" onclick="finalizarCompraSimulada()">
+                            📲 Simular pago (Efectivo / QR)
+                        </button>
+                    </div>
+                    <div class="mensaje-compra" id="mensaje-compra" role="status">
+                        <strong>¡Gracias por apoyar el comercio local!</strong><br>
+                        Al comprar en plazas de mercado como Las Nieves, fortaleces el sustento de familias comerciantes, reduces intermediarios y mantienes vivos los saberes agrícolas y culinarios del centro de Bogotá.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. JUEGO DE CONOCIMIENTOS: ¿CUÁNTO SABES DE LA PLAZA? -->
+    <section id="quiz" class="bg-alterno reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pon a prueba lo aprendido</span>
+                <h3>¿Cuánto sabes de la Plaza Las Nieves?</h3>
+                <p>Responde este cuestionario de 6 preguntas basadas en nuestro diario de campo y análisis CTS.</p>
+            </div>
+
+            <div class="quiz-box" id="quiz-container">
+                <!-- Renderizado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- H. PROPUESTA Y REFLEXIÓN INTERACTIVA FINAL -->
+    <section id="propuesta" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Apropiación Social del Conocimiento</span>
+                <h3>Propuesta Académica y Reflexión Final</h3>
+                <p>Documento guía — Escuela de Estudios Transversales, Universidad Central.</p>
+            </div>
+
+            <div class="propuesta-grid">
+                <div class="prop-card">
+                    <h4>Nombre de la propuesta</h4>
+                    <p><strong>Las Nieves Conectada:</strong> Galería Digital sobre Saberes Tradicionales y Tecnología en la Plaza de Mercado.</p>
+                </div>
+                <div class="prop-card">
+                    <h4>¿A quién va dirigida? (Audiencia)</h4>
+                    <p>A la comunidad académica de la Universidad Central, a los habitantes y trabajadores del barrio Las Nieves en Bogotá, y a las nuevas generaciones de comerciantes que buscan preservar el patrimonio de las plazas de mercado.</p>
+                </div>
+                <div class="prop-card">
+                    <h4>¿Qué conocimiento queremos compartir?</h4>
+                    <p>La evidencia empírica de que una plaza de mercado es un sistema socio-técnico complejo donde los saberes tradicionales de selección, almacenamiento y cocina dialogan con herramientas mecánicas (carros, estanterías) y tecnologías contemporáneas (Nequi, Daviplata, QR, microondas y dispensadores).</p>
+                </div>
+                <div class="prop-card">
+                    <h4>¿Qué impacto esperamos generar?</h4>
+                    <p>Visibilizar el valor técnico y cultural del trabajo de los comerciantes, fomentar el apoyo al comercio local del barrio Las Nieves y promover una mirada crítica desde CTS donde la tecnología fortalezca —y no desplace— los oficios populares.</p>
+                </div>
+            </div>
+
+            <div class="reflexion-panel">
+                <div class="reflexion-equipo">
+                    <h4 style="color: var(--verde-oscuro); margin-bottom: 0.5rem;">Reflexión Final del Equipo Investigador</h4>
+                    <p><strong>¿Qué único conocimiento conservaríamos para las futuras generaciones?</strong></p>
+                    <p style="margin-top: 0.5rem;">
+                        Conservaríamos el <strong>saber empírico sobre la selección, conservación y manejo artesanal de los alimentos frescos</strong>. Aunque las plataformas de pago o los equipos de cocina evolucionen con el tiempo, el criterio humano adquirido por la experiencia para reconocer la calidad del producto, evitar el desperdicio y construir comunidad alrededor del alimento es irreemplazable y mantiene viva la identidad social de la plaza.
+                    </p>
+                </div>
+
+                <h4 style="color: var(--verde-oscuro); margin-bottom: 0.5rem;">💬 Y tú, ¿qué conocimiento de las plazas de mercado conservarías para las futuras generaciones?</h4>
+                <p style="color: var(--texto-secundario); margin-bottom: 1rem;">Elige una opción o escribe tu propia reflexión para sumarla al muro de esta sesión:</p>
+
+                <form class="reflexion-form" onsubmit="enviarReflexion(event)">
+                    <label for="opcion-reflexion" style="font-weight: 600;">Selecciona un saber destacado:</label>
+                    <select id="opcion-reflexion">
+                        <option value="Saber empírico sobre madurez, selección y conservación sin desperdicio">Saber empírico sobre madurez, selección y conservación sin desperdicio</option>
+                        <option value="Oficios culinarios tradicionales y recetas populares del centro de Bogotá">Oficios culinarios tradicionales y recetas populares del centro de Bogotá</option>
+                        <option value="El trato cercano, la palabra y el diálogo comunitario entre vendedor y cliente">El trato cercano, la palabra y el diálogo comunitario entre vendedor y cliente</option>
+                        <option value="La capacidad de adaptar herramientas sencillas y nuevas tecnologías sin perder identidad">La capacidad de adaptar herramientas sencillas y nuevas tecnologías sin perder identidad</option>
+                    </select>
+
+                    <label for="texto-reflexion" style="font-weight: 600;">Comentario o reflexión personal (opcional):</label>
+                    <textarea id="texto-reflexion" rows="3" placeholder="Escribe aquí por qué consideras valioso preservar ese conocimiento..."></textarea>
+
+                    <button type="submit" class="btn btn-primary" style="justify-self: start;">✨ Compartir mi reflexión</button>
+                </form>
+
+                <div class="muro-reflexiones" id="muro-reflexiones" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Universidad Central • Escuela de Estudios Transversales • Ciencia, Tecnología y Sociedad</strong></p>
+        <p style="margin-top: 0.5rem;">Autores: Jeison Reyes • Dennis Ortiz • Andrés Ospina • Juan Parra — Bogotá D.C., 2026</p>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT PURO Y MODULAR
+         ========================================= -->
+    <script>
+        /* 1. DATOS DEL PROYECTO (Fieles a las observaciones originales) */
+        const zonasPlaza = {
+            frutas: {
+                titulo: "Zona de Frutas y Verduras",
+                descripcion: "Puestos dedicados a la exhibición y comercialización de frutas frescas, verduras y tubérculos organizados por tamaño, color y punto de madurez.",
+                tecnologias: "Estanterías metálicas inclinadas, canastas plásticas apilables y cartelería con precios visibles.",
+                saberes: "Conocimiento empírico para clasificar productos perecederos, evitar magulladuras y asesorar al comprador según el uso culinario.",
+                cts: "Evidencia cómo el diseño ergonómico de las estructuras de exhibición potencia el saber sensorial del comerciante.",
+                foto: "foto2.png"
+            },
+            abastos: {
+                titulo: "Zona de Abastos, Granos y Empaques",
+                descripcion: "Comercios especializados en granos, alimentos empacados, artículos de aseo y envases de cartón prensado y biodegradables.",
+                tecnologias: "Estanterías metálicas de almacenamiento vertical, bolsas apiladas y sistemas de empaque industrial.",
+                saberes: "Optimización del espacio reducido y gestión de inventarios de primera necesidad para hogares y restaurantes del sector.",
+                cts: "Conecta la economía popular del barrio Las Nieves con cadenas nacionales de distribución y manufactura.",
+                foto: "foto10.png"
+            },
+            circulacion: {
+                titulo: "Zona de Circulación y Encuentro Social",
+                descripcion: "Pasillos longitudinales internos equipados con bancas de metal y madera donde trabajadores y vecinos comen, descansan y conversan.",
+                tecnologias: "Techos curvos translúcidos que aprovechan la luz natural, paredes de ladrillo pintadas de verde, señalización en el suelo y pantallas digitales.",
+                saberes: "Apropiación comunitaria del espacio arquitectónico como pausa frente al ritmo acelerado del centro de Bogotá.",
+                cts: "Demuestra que la plaza es más que un punto de venta: es una infraestructura social de encuentro cotidiano.",
+                foto: "foto9.png"
+            },
+            comidas: {
+                titulo: "Zona de Comidas Preparadas y Servicios",
+                descripcion: "Área de restaurantes, juguerías y comidas rápidas que atiende diariamente a trabajadores y visitantes cercanos a la Avenida Calle 19.",
+                tecnologias: "Campanas extractoras, ollas industriales, vitrinas refrigeradas, dispensadores automáticos de cereales y servicio de microondas.",
+                saberes: "Oficios culinarios tradicionales combinados con tiempos de atención ágil para la demanda laboral del centro.",
+                cts: "Refleja la adaptación tecnológica de la gastronomía popular sin perder el sazón artesanal.",
+                foto: "foto7.png"
+            },
+            almacenamiento: {
+                titulo: "Zona de Almacenamiento y Transporte Interno",
+                descripcion: "Espacios internos de bodega y corredores por donde se movilizan bultos y mercancías desde el arribo hasta cada puesto.",
+                tecnologias: "Carros manuales con ruedas neumáticas, neveras verticales, cajas y recipientes de conservación.",
+                saberes: "Manejo físico de cargas, rotación de inventario fresco y control de residuos en espacios compactos.",
+                cts: "Muestra que herramientas mecánicas sencillas son tecnologías clave para la eficiencia del trabajo diario.",
+                foto: "foto3.png"
+            },
+            comercio: {
+                titulo: "Zona de Comercio y Pagos Híbridos",
+                descripcion: "Acceso principal (8-62) y puntos de transacción donde convergen locales de alimentos con otros comercios como venta de gafas y accesorios.",
+                tecnologias: "Convivencia del dinero en efectivo con transferencias digitales mediante Nequi, Daviplata y códigos QR.",
+                saberes: "Negociación directa, confianza interpersonal y fidelización de clientes habituales del barrio.",
+                cts: "Ejemplo claro de hibridación tecnológica: las billeteras digitales se integran sin desplazar el efectivo.",
+                foto: "foto1.png"
+            }
+        };
+
+        const visitasData = {
+            1: {
+                titulo: "Visita #1: Comercio, Herramientas y Oficios",
+                fecha: "Viernes 2 de octubre de 2026",
+                participantes: "Jeison Reyes, Dennis Ortiz y Juan Parra",
+                objetivo: "Conocer cómo es el trabajo y el comercio en la Plaza de Mercado Las Nieves, observando las herramientas utilizadas, los conocimientos de los vendedores y la relación con el barrio.",
+                actividades: [
+                    "Observación de puestos de frutas, verduras, restaurantes y otros comercios.",
+                    "Identificación de herramientas de transporte y exhibición (carros manuales, canastas, estanterías) y medios de pago digitales (Nequi, Daviplata y QR).",
+                    "Registro fotográfico de puestos, utensilios de cocina y entorno comercial cercano a la Avenida Calle 19."
+                ],
+                hallazgos: "Las tecnologías tradicionales (carros, canastas) coexisten con pagos digitales sin reemplazar el efectivo. Los oficios requieren saberes empíricos de selección, manipulación y preparación de alimentos.",
+                fotos: [
+                    { src: "foto1.png", cap: "Foto 1: Entrada 8-62" },
+                    { src: "foto2.png", cap: "Foto 2: Puesto de frutas" },
+                    { src: "foto3.png", cap: "Foto 3: Carro manual" },
+                    { src: "foto4.png", cap: "Foto 4: Zona de cocina" }
+                ]
+            },
+            2: {
+                titulo: "Visita #2: Consumo, Arquitectura y Redes",
+                fecha: "Miércoles 7 de octubre de 2026",
+                participantes: "Jeison Reyes, Dennis Ortiz y Andrés Ospina",
+                objetivo: "Profundizar en las zonas de consumo de alimentos preparados, áreas de descanso, abastos y servicios complementarios de la plaza.",
+                actividades: [
+                    "Recorrido por pasillos internos, área de comidas rápidas, frituras, juguerías y puestos de abastos y granos.",
+                    "Observación de apropiación social en mesas y bancas metálicas y de madera utilizadas para comer y descansar.",
+                    "Registro de cartelería comercial, dispensadores automáticos de cereales, servicio de microondas y arquitectura con techos curvos."
+                ],
+                hallazgos: "La plaza funciona como espacio de encuentro social y pausa laboral en el centro. Los productos empacados, artículos de aseo y envases conectan el comercio barrial con redes amplias de distribución.",
+                fotos: [
+                    { src: "foto7.png", cap: "Foto 7: Servicio microondas" },
+                    { src: "foto8.png", cap: "Foto 8: Descanso en pasillo" },
+                    { src: "foto9.png", cap: "Foto 9: Techo curvo y pasillo" },
+                    { src: "foto10.png", cap: "Foto 10: Abastos y granos" }
+                ]
+            }
+        };
+
+        const comparacionesCTS = [
+            {
+                tradTitulo: "Pago en Efectivo",
+                tradTexto: "Monedas y billetes que permiten transacciones rápidas, sin depender de señal móvil ni baterías, manteniendo la costumbre histórica del regateo y la 'ñapa'.",
+                tecTitulo: "Nequi, Daviplata y Códigos QR",
+                tecTexto: "Billeteras digitales adoptadas por los puestos para atender a trabajadores y estudiantes del centro que ya no cargan efectivo.",
+                sintesis: "Complementariedad: El comerciante no abandona el efectivo; suma el código QR para no perder ventas y ampliar su público en el barrio Las Nieves."
+            },
+            {
+                tradTitulo: "Canastas Plásticas y Bultos",
+                tradTexto: "Contenedores apilables y costales que facilitan el acopio por arrobas o kilos y protegen el producto durante el descargue.",
+                tecTitulo: "Estanterías Inclinadas y Vitrinas Refrigeradas",
+                tecTexto: "Estructuras metálicas diseñadas para exhibir visualmente la frescura y vitrinas con control térmico para conservar alimentos preparados.",
+                sintesis: "Complementariedad: La canasta organiza el flujo interno y la estantería o vitrina convierte ese acopio en una exhibición higiénica y atractiva."
+            },
+            {
+                tradTitulo: "Carros Manuales con Ruedas",
+                tradTexto: "Herramienta mecánica impulsada por fuerza humana que multiplica la capacidad de carga en pasillos estrechos.",
+                tecTitulo: "Redes de Transporte y Abastecimiento",
+                tecTexto: "Logística de proveedores regionales y nacionales que surten frutas, granos y empaques biodegradables hasta la plaza.",
+                sintesis: "Complementariedad: Las grandes cadenas de distribución llegan hasta la puerta, pero el carro manual resuelve la 'última milla' dentro de la plaza."
+            },
+            {
+                tradTitulo: "Conocimiento Empírico del Comerciante",
+                tradTexto: "Saber adquirido por años de experiencia para reconocer el punto exacto de maduración, cocinar recetas tradicionales y evitar pérdidas.",
+                tecTitulo: "Dispensadores, Microondas y Campanas Extractoras",
+                tecTexto: "Equipos eléctricos y de extracción que agilizan el servido de cereales, calientan almuerzos y mejoran la ventilación en cocina.",
+                sintesis: "Complementariedad: La máquina acelera el servicio al trabajador con poco tiempo, pero el criterio humano garantiza la calidad y el sabor."
+            },
+            {
+                tradTitulo: "Carteles Escritos y Precios Impresos",
+                tradTexto: "Avisos directos sobre cada producto que comunican ofertas del día y cercanía barrial.",
+                tecTitulo: "Señalización Vial Interna y Pantallas Digitales",
+                tecTexto: "Demarcación en el suelo para el flujo peatonal, letreros luminosos y pantallas informativas en los pasillos.",
+                sintesis: "Complementariedad: La señalización arquitectónica orienta el recorrido general, mientras la cartelería del puesto establece el diálogo comercial."
+            }
+        ];
+
+        const galeriasFotos = [
+            { id: 1, src: "foto1.png", visita: "visita1", cat: "social", etiqueta: "Visita 1 • Entorno", titulo: "Entrada de la Plaza de Mercado Las Nieves", desc: "Acceso principal (8-62) y corredor interno junto a comercio de gafas y accesorios, evidenciando la diversidad económica del sector." },
+            { id: 2, src: "foto2.png", visita: "visita1", cat: "tecnologia", etiqueta: "Visita 1 • Organización", titulo: "Exhibición y Clasificación de Productos", desc: "Estanterías metálicas inclinadas y canastas plásticas que permiten clasificar papas, papayas y frutas por tamaño y madurez." },
+            { id: 3, src: "foto3.png", visita: "visita1", cat: "tecnologia", etiqueta: "Visita 1 • Tecnología Mecánica", titulo: "Carro Manual con Ruedas", desc: "Herramienta mecánica sencilla esencial para el transporte interno de bultos y canastas pesadas en los corredores." },
+            { id: 4, src: "foto4.png", visita: "visita1", cat: "tecnologia", etiqueta: "Visita 1 • Oficios Culinarios", titulo: "Zona de Preparación de Alimentos", desc: "Articulación entre el saber gastronómico tradicional y equipos industriales como campanas extractoras y vitrinas." },
+            { id: 5, src: "foto5.png", visita: "visita1", cat: "tecnologia", etiqueta: "Visita 1 • Almacenamiento", titulo: "Zona de Trabajo y Almacenamiento", desc: "Uso de bultos, cajas, neveras verticales y recipientes para conservar insumos y gestionar residuos en espacios reducidos." },
+            { id: 6, src: "foto6.png", visita: "visita1", cat: "social", etiqueta: "Visita 1 • Dinámica Social", titulo: "Puesto de Comercialización", desc: "Compra y venta directa donde el diálogo entre vendedor y cliente se complementa con pagos por Nequi, Daviplata y QR." },
+            { id: 7, src: "foto7.png", visita: "visita2", cat: "tecnologia", etiqueta: "Visita 2 • Adaptación Tecnológica", titulo: "Puesto de Alimentos y Servicios Rápidos", desc: "Dispensadores de cereales, cartelería impresa de precios y aviso de 'Servicio Microondas' para trabajadores del sector." },
+            { id: 8, src: "foto8.png", visita: "visita2", cat: "social", etiqueta: "Visita 2 • Apropiación Social", titulo: "Zona de Tránsito y Descanso", desc: "Los pasillos funcionan como puntos de encuentro y pausa social frente al ritmo acelerado del centro de Bogotá." },
+            { id: 9, src: "foto9.png", visita: "visita2", cat: "social", etiqueta: "Visita 2 • Arquitectura", titulo: "Pasillo Longitudinal Interno", desc: "Hibridación arquitectónica: ladrillo tradicional pintado de verde, techo curvo para luz natural y líneas de flujo peatonal." },
+            { id: 10, src: "foto10.png", visita: "visita2", cat: "tecnologia", etiqueta: "Visita 2 • Cadenas de Distribución", titulo: "Zona de Abastos, Granos y Empaques", desc: "Almacenamiento vertical de productos empaquetados, artículos de aseo y envases biodegradables conectados a redes nacionales." }
+        ];
+
+        const productosDemo = [
+            { id: "papa", nombre: "Papa Pastusa (1 kg)", precio: 3200, emoji: "🥔" },
+            { id: "tomate", nombre: "Tomate Chonto (1 kg)", precio: 4000, emoji: "🍅" },
+            { id: "platano", nombre: "Plátano Hartón (2 und)", precio: 3500, emoji: "🍌" },
+            { id: "cebolla", nombre: "Cebolla Cabezona (500 g)", precio: 2200, emoji: "🧅" },
+            { id: "zanahoria", nombre: "Zanahoria Fresca (500 g)", precio: 1800, emoji: "🥕" },
+            { id: "papaya", nombre: "Papaya Madura (1 und)", precio: 5500, emoji: "🥭" }
+        ];
+
+        const preguntasQuiz = [
+            {
+                pregunta: "1. Desde la perspectiva de Ciencia, Tecnología y Sociedad (CTS), ¿qué función cumple un carro manual con ruedas en la plaza?",
+                opciones: [
+                    "Es un objeto decorativo sin relación con la tecnología.",
+                    "Es una tecnología mecánica sencilla que facilita el transporte y reduce el esfuerzo físico en los pasillos.",
+                    "Reemplaza por completo a los comerciantes."
+                ],
+                correcta: 1,
+                explicacion: "En CTS, la tecnología incluye herramientas mecánicas cotidianas como carros y canastas que resuelven problemas reales de movilidad y ergonomía."
+            },
+            {
+                pregunta: "2. ¿Qué medios de pago digitales se observaron conviviendo con el efectivo en la Plaza Las Nieves?",
+                opciones: [
+                    "Únicamente tarjetas de crédito internacionales.",
+                    "Criptomonedas y cheques bancarios.",
+                    "Nequi, Daviplata y códigos QR."
+                ],
+                correcta: 2,
+                explicacion: "Durante la Visita #1 se identificó que los puestos integran Nequi, Daviplata y códigos QR sin abandonar el pago en efectivo."
+            },
+            {
+                pregunta: "3. ¿Qué saber tradicional permite a los vendedores organizar y ofrecer mejor las frutas y verduras?",
+                opciones: [
+                    "El conocimiento empírico sobre selección, punto de madurez y manipulación cuidadosa.",
+                    "La programación de algoritmos de inteligencia artificial.",
+                    "El uso exclusivo de manuales industriales."
+                ],
+                correcta: 0,
+                explicacion: "Los oficios de la plaza se sostienen en saberes prácticos adquiridos mediante la experiencia cotidiana."
+            },
+            {
+                pregunta: "4. ¿Qué elementos arquitectónicos se destacaron en el recorrido de la Visita #2?",
+                opciones: [
+                    "Ascensores panorámicos y muros de cristal.",
+                    "Paredes de ladrillo pintadas de verde, techos curvos translúcidos para luz natural y pasillos señalizados.",
+                    "Carreteras internas para camiones pesados."
+                ],
+                correcta: 1,
+                explicacion: "La arquitectura híbrida aprovecha la iluminación natural mediante techos curvos y organiza el flujo peatonal con señalización en el suelo."
+            },
+            {
+                pregunta: "5. ¿Qué tecnologías de servicio rápido se observaron en los puestos de comida de la plaza?",
+                opciones: [
+                    "Dispensadores automáticos de cereales, vitrinas refrigeradas y servicio de microondas.",
+                    "Robots meseros autónomos.",
+                    "Hornos de leña subterráneos."
+                ],
+                correcta: 0,
+                explicacion: "Estos equipos permiten atender ágilmente a los trabajadores y visitantes del centro de Bogotá."
+            },
+            {
+                pregunta: "6. ¿Por qué afirmamos que la Plaza de Mercado Las Nieves es un 'sistema socio-técnico'?",
+                opciones: [
+                    "Porque solo utiliza maquinaria automatizada.",
+                    "Porque articula saberes humanos, relaciones comunitarias, herramientas tradicionales y tecnologías digitales en un mismo espacio.",
+                    "Porque está aislada del resto de la ciudad."
+                ],
+                correcta: 1,
+                explicacion: "En ella convergen técnica, cultura, comercio barrial y redes de abastecimiento locales y nacionales."
+            }
+        ];
+
+        /* 2. FUNCIONES DE NAVEGACIÓN Y ACCESIBILIDAD */
+        function toggleMenu() {
+            document.getElementById("nav-links").classList.toggle("abierto");
+        }
+
+        /* 3. MAPA INTERACTIVO */
+        function seleccionarZona(clave, boton) {
+            document.querySelectorAll(".zona-btn").forEach(b => b.classList.remove("activa"));
+            if (boton) boton.classList.add("activa");
+
+            const z = zonasPlaza[clave];
+            const panel = document.getElementById("zona-detalle");
+            panel.innerHTML = `
+                <img src="${z.foto}" alt="${z.titulo}">
+                <h4>${z.titulo}</h4>
+                <p>${z.descripcion}</p>
+                <div class="detalle-lista">
+                    <div class="detalle-item">
+                        <strong>Tecnologías presentes</strong>
+                        ${z.tecnologias}
+                    </div>
+                    <div class="detalle-item">
+                        <strong>Oficios y saberes asociados</strong>
+                        ${z.saberes}
+                    </div>
+                    <div class="detalle-item">
+                        <strong>Relación con CTS</strong>
+                        ${z.cts}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* 4. LÍNEA DE TIEMPO VISITAS */
+        function cambiarVisita(num, boton) {
+            document.querySelectorAll(".timeline-tab").forEach(t => {
+                t.classList.remove("activa");
+                t.setAttribute("aria-selected", "false");
+            });
+            if (boton) {
+                boton.classList.add("activa");
+                boton.setAttribute("aria-selected", "true");
+            }
+
+            const v = visitasData[num];
+            const cont = document.getElementById("contenedor-visita");
+            cont.innerHTML = `
+                <article class="visita-panel ${num === 2 ? 'visita-2' : ''}">
+                    <div class="visita-bloques">
+                        <div class="visita-meta">
+                            <span class="meta-pill">🗓️ ${v.fecha}</span>
+                            <span class="meta-pill">👥 ${v.participantes}</span>
+                        </div>
+                        <h4 style="font-size: 1.4rem; color: var(--verde-oscuro);">${v.titulo}</h4>
+                        <p style="margin-top: 0.5rem;"><strong>Objetivo:</strong> ${v.objetivo}</p>
+
+                        <h5>Actividades realizadas</h5>
+                        <ul>
+                            ${v.actividades.map(a => `<li>${a}</li>`).join("")}
+                        </ul>
+
+                        <h5>Hallazgos y tecnologías observadas</h5>
+                        <p style="color: var(--texto-secundario);">${v.hallazgos}</p>
+                    </div>
+                    <div class="visita-mini-fotos">
+                        ${v.fotos.map(f => `
+                            <figure>
+                                <img src="${f.src}" alt="${f.cap}">
+                                <figcaption>${f.cap}</figcaption>
+                            </figure>
+                        `).join("")}
+                    </div>
+                </article>
+            `;
+        }
+
+        /* 5. COMPARADOR ¿TRADICIÓN O TECNOLOGÍA? */
+        function mostrarComparacion(indice, boton) {
+            document.querySelectorAll(".comp-btn").forEach(b => b.classList.remove("activa"));
+            if (boton) boton.classList.add("activa");
+
+            const c = comparacionesCTS[indice];
+            document.getElementById("comp-resultado").innerHTML = `
+                <div class="comp-lado tradicion">
+                    <h5>🏺 Práctica Tradicional: ${c.tradTitulo}</h5>
+                    <p>${c.tradTexto}</p>
+                </div>
+                <div class="comp-centro" aria-hidden="true">+</div>
+                <div class="comp-lado tecnologia">
+                    <h5>⚙️ Tecnología / Infraestructura: ${c.tecTitulo}</h5>
+                    <p>${c.tecTexto}</p>
+                </div>
+                <div class="comp-sintesis">
+                    <strong>Mirada CTS:</strong> ${c.sintesis}
+                </div>
+            `;
+        }
+
+        /* 6. GALERÍA Y LIGHTBOX MODAL */
+        let fotosFiltradasActuales = [...galeriasFotos];
+        let indiceModalActual = 0;
+
+        function renderizarGaleria(lista) {
+            fotosFiltradasActuales = lista;
+            const grid = document.getElementById("galeria-grid");
+            grid.innerHTML = lista.map((foto, idx) => `
+                <article class="foto-card" tabindex="0" role="button" aria-label="Ampliar ${foto.titulo}"
+                         onclick="abrirModal(${idx})" onkeydown="if(event.key==='Enter') abrirModal(${idx})">
+                    <div class="foto-thumb">
+                        <img src="${foto.src}" alt="${foto.titulo}" loading="lazy">
+                        <span class="foto-badge">Foto ${foto.id}</span>
+                        <span class="foto-zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="foto-body">
+                        <span class="foto-cat">${foto.etiqueta}</span>
+                        <h4>${foto.titulo}</h4>
+                        <p>${foto.desc}</p>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function filtrarGaleria(criterio, boton) {
+            document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("activo"));
+            if (boton) boton.classList.add("activo");
+
+            if (criterio === "todas") {
+                renderizarGaleria(galeriasFotos);
+            } else if (criterio === "visita1" || criterio === "visita2") {
+                renderizarGaleria(galeriasFotos.filter(f => f.visita === criterio));
+            } else {
+                renderizarGaleria(galeriasFotos.filter(f => f.cat === criterio));
+            }
+        }
+
+        function abrirModal(idx) {
+            indiceModalActual = idx;
+            actualizarContenidoModal();
+            document.getElementById("lightbox-modal").classList.add("abierto");
+        }
+
+        function cerrarModal() {
+            document.getElementById("lightbox-modal").classList.remove("abierto");
+        }
+
+        function navegarModal(dir) {
+            indiceModalActual = (indiceModalActual + dir + fotosFiltradasActuales.length) % fotosFiltradasActuales.length;
+            actualizarContenidoModal();
+        }
+
+        function actualizarContenidoModal() {
+            const f = fotosFiltradasActuales[indiceModalActual];
+            document.getElementById("modal-img").src = f.src;
+            document.getElementById("modal-img").alt = f.titulo;
+            document.getElementById("modal-cat").textContent = f.etiqueta;
+            document.getElementById("modal-titulo").textContent = `Fotografía ${f.id}. ${f.titulo}`;
+            document.getElementById("modal-desc").textContent = f.desc;
+            document.getElementById("modal-contador").textContent = `${indiceModalActual + 1} de ${fotosFiltradasActuales.length}`;
+        }
+
+        document.addEventListener("keydown", (e) => {
+            const modal = document.getElementById("lightbox-modal");
+            if (!modal.classList.contains("abierto")) return;
+            if (e.key === "Escape") cerrarModal();
+            if (e.key === "ArrowRight") navegarModal(1);
+            if (e.key === "ArrowLeft") navegarModal(-1);
+        });
+
+        /* 7. SIMULADOR DE COMPRA */
+        let canasta = {};
+
+        function renderizarProductos() {
+            const cont = document.getElementById("productos-grid");
+            cont.innerHTML = productosDemo.map(p => `
+                <div class="prod-card">
+                    <span class="prod-emoji" aria-hidden="true">${p.emoji}</span>
+                    <strong>${p.nombre}</strong>
+                    <div class="prod-precio">$${p.precio.toLocaleString("es-CO")} (demo)</div>
+                    <button class="btn-agregar" onclick="agregarACanasta('${p.id}')">+ Agregar</button>
+                </div>
+            `).join("");
+        }
+
+        function agregarACanasta(id) {
+            canasta[id] = (canasta[id] || 0) + 1;
+            document.getElementById("mensaje-compra").style.display = "none";
+            actualizarCanasta();
+        }
+
+        function cambiarCantidad(id, delta) {
+            if (!canasta[id]) return;
+            canasta[id] += delta;
+            if (canasta[id] <= 0) delete canasta[id];
+            actualizarCanasta();
+        }
+
+        function eliminarProducto(id) {
+            delete canasta[id];
+            actualizarCanasta();
+        }
+
+        function actualizarCanasta() {
+            const lista = document.getElementById("canasta-lista");
+            const ids = Object.keys(canasta);
+
+            if (ids.length === 0) {
+                lista.innerHTML = `<li style="color: var(--texto-secundario);">Tu canasta está vacía. Agrega productos frescos.</li>`;
+                document.getElementById("subtotal-val").textContent = "$0";
+                document.getElementById("total-val").textContent = "$0";
+                return;
+            }
+
+            let subtotal = 0;
+            lista.innerHTML = ids.map(id => {
+                const prod = productosDemo.find(p => p.id === id);
+                const cant = canasta[id];
+                const itemTotal = prod.precio * cant;
+                subtotal += itemTotal;
+                return `
+                    <li class="canasta-item">
+                        <div>
+                            <strong>${prod.emoji} ${prod.nombre}</strong><br>
+                            <small>$${itemTotal.toLocaleString("es-CO")}</small>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" aria-label="Restar" onclick="cambiarCantidad('${id}', -1)">-</button>
+                            <span>${cant}</span>
+                            <button class="qty-btn" aria-label="Sumar" onclick="cambiarCantidad('${id}', 1)">+</button>
+                            <button class="del-btn" aria-label="Eliminar producto" onclick="eliminarProducto('${id}')">✕</button>
+                        </div>
+                    </li>
+                `;
+            }).join("");
+
+            document.getElementById("subtotal-val").textContent = `$${subtotal.toLocaleString("es-CO")}`;
+            document.getElementById("total-val").textContent = `$${subtotal.toLocaleString("es-CO")}`;
+        }
+
+        function finalizarCompraSimulada() {
+            if (Object.keys(canasta).length === 0) {
+                alert("Agrega al menos un producto a tu canasta para simular la compra.");
+                return;
+            }
+            document.getElementById("mensaje-compra").style.display = "block";
+        }
+
+        /* 8. JUEGO QUIZ CTS */
+        let preguntaActual = 0;
+        let puntajeQuiz = 0;
+        let respondida = false;
+
+        function renderizarQuiz() {
+            const cont = document.getElementById("quiz-container");
+            if (preguntaActual >= preguntasQuiz.length) {
+                cont.innerHTML = `
+                    <div style="text-align: center;">
+                        <span style="font-size: 3rem;">🏆</span>
+                        <h4 style="font-size: 1.6rem; color: var(--verde-oscuro); margin: 0.5rem 0;">¡Recorrido completado!</h4>
+                        <p style="font-size: 1.15rem; margin-bottom: 1rem;">Obtuviste <strong>${puntajeQuiz} de ${preguntasQuiz.length}</strong> respuestas correctas.</p>
+                        <p style="color: var(--texto-secundario); max-width: 550px; margin: 0 auto 1.5rem auto;">
+                            Has explorado cómo la tecnología, los oficios tradicionales y la vida comunitaria se articulan en la Plaza de Mercado Las Nieves.
+                        </p>
+                        <button class="btn btn-primary" onclick="reiniciarQuiz()">🔄 Volver a jugar</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = preguntasQuiz[preguntaActual];
+            respondida = false;
+            cont.innerHTML = `
+                <div class="quiz-progreso">
+                    <span>Pregunta ${preguntaActual + 1} de ${preguntasQuiz.length}</span>
+                    <span>Puntaje: ${puntajeQuiz}</span>
+                </div>
+                <h4 class="quiz-pregunta">${q.pregunta}</h4>
+                <div class="quiz-opciones">
+                    ${q.opciones.map((op, i) => `
+                        <button class="opcion-btn" onclick="verificarRespuesta(${i}, this)">${op}</button>
+                    `).join("")}
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            `;
+        }
+
+        function verificarRespuesta(indiceSeleccionado, boton) {
+            if (respondida) return;
+            respondida = true;
+
+            const q = preguntasQuiz[preguntaActual];
+            const botones = document.querySelectorAll(".opcion-btn");
+            botones.forEach(b => b.disabled = true);
+
+            if (indiceSeleccionado === q.correcta) {
+                boton.classList.add("correcta");
+                puntajeQuiz++;
+            } else {
+                boton.classList.add("incorrecta");
+                botones[q.correcta].classList.add("correcta");
+            }
+
+            const fb = document.getElementById("quiz-feedback");
+            fb.style.display = "block";
+            fb.innerHTML = `
+                <p><strong>${indiceSeleccionado === q.correcta ? "✅ ¡Correcto!" : "ℹ️ Explicación:"}</strong> ${q.explicacion}</p>
+                <button class="btn btn-primary" style="margin-top: 0.8rem;" onclick="siguientePregunta()">
+                    ${preguntaActual + 1 < preguntasQuiz.length ? "Siguiente pregunta →" : "Ver resultado final"}
+                </button>
+            `;
+        }
+
+        function siguientePregunta() {
+            preguntaActual++;
+            renderizarQuiz();
+        }
+
+        function reiniciarQuiz() {
+            preguntaActual = 0;
+            puntajeQuiz = 0;
+            renderizarQuiz();
+        }
+
+        /* 9. REFLEXIÓN INTERACTIVA */
+        function enviarReflexion(e) {
+            e.preventDefault();
+            const seleccion = document.getElementById("opcion-reflexion").value;
+            const comentario = document.getElementById("texto-reflexion").value.trim();
+            const muro = document.getElementById("muro-reflexiones");
+
+            const post = document.createElement("div");
+            post.className = "reflexion-post";
+            post.innerHTML = `
+                <strong>🙌 ¡Gracias por tu aporte! Conservarías:</strong> ${seleccion}
+                ${comentario ? `<p style="margin-top:0.3rem; font-style: italic;">"${comentario}"</p>` : ""}
+            `;
+            muro.prepend(post);
+            document.getElementById("texto-reflexion").value = "";
+        }
+
+        /* 10. ANIMACIONES AL HACER SCROLL (Intersection Observer) */
+        function iniciarObservadorScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+        }
+
+        /* INICIALIZACIÓN AL CARGAR */
+        document.addEventListener("DOMContentLoaded", () => {
+            seleccionarZona("frutas", document.querySelector(".zona-btn"));
+            cambiarVisita(1, document.querySelector(".timeline-tab"));
+            mostrarComparacion(0, document.querySelector(".comp-btn"));
+            renderizarGaleria(galeriasFotos);
+            renderizarProductos();
+            renderizarQuiz();
+            iniciarObservadorScroll();
+        });
+    </script>
+</body>
+</html>
